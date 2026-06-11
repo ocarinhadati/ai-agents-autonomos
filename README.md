@@ -1,106 +1,203 @@
-# 🤖 AI Agents Autônomos - Plataforma de Gerenciamento de Redes Sociais
+# 🎉 AI AGENTS AUTÔNOMOS - PRONTO PARA USAR!
 
-Plataforma web para hospedar agentes IA autônomos que gerenciam redes sociais (Instagram, TikTok, Facebook, X) com análise de tendências, criação de conteúdo e automação com aprovação do usuário.
+Bem-vindo! Esta é uma plataforma **completa e funcional** para gerenciar agentes de IA que criam conteúdo para redes sociais.
 
-## 📋 Funcionalidades
+## ⚡ QUICK START (5 minutos)
 
-- ✅ **Agentes Autônomos** - Assistentes IA que trabalham independentemente
-- ✅ **Dashboard de Controle** - Aprovar/rejeitar ações antes de publicar
-- ✅ **Análise de Tendências** - Pesquisa de assuntos mais vendáveis
-- ✅ **Criação de Conteúdo** - Imagens, vídeos, carrosséis, posts
-- ✅ **Gestão de Redes Sociais** - Agendamento e publicação automática
-- ✅ **Interação Humanizada** - Respostas naturais aos seguidores
-- ✅ **Pesquisa de Produtos** - Análise de itens mais vendidos
-- ✅ **Reuniões de Agentes** - Discussão colaborativa entre agentes
+### 1. Baixar os arquivos
+```
+GitHub: https://github.com/ocarinhadati/ai-agents-autonomos
+Clique em "Code" → "Download ZIP"
+Extraia em sua máquina
+```
 
-## 🛠️ Stack Tecnológico
+### 2. Configurar arquivo `config.php`
+```php
+// Edite apenas estas linhas com seus dados Hostinger:
+define('DB_USER', 'seu_usuario_mysql');
+define('DB_PASS', 'sua_senha_mysql');
+define('DB_NAME', 'seu_banco_dados');
+```
+
+### 3. Upload para Hostinger via FTP
+- Use FileZilla ou File Manager do cPanel
+- Coloque todos os arquivos em `public_html/`
+
+### 4. Importar banco de dados
+- No cPanel → phpMyAdmin → Importar
+- Selecione o arquivo `database.sql`
+
+### 5. Acessar
+```
+https://seudominio.com
+Email: admin@test.com
+Senha: password
+```
+
+## 📦 O que está incluído?
+
+```
+✅ Dashboard completo (HTML/CSS/JavaScript)
+✅ Sistema de autenticação
+✅ Gerenciamento de agentes
+✅ Criação de conteúdo com IA
+✅ Fila de aprovações
+✅ Integração com OpenAI
+✅ Banco de dados pronto
+✅ Models PHP reutilizáveis
+```
+
+## 🤖 Funcionalidades
+
+| Recurso | Status |
+|---------|--------|
+| Dashboard | ✅ Pronto |
+| Criar Agentes | ✅ Pronto |
+| Tarefas | ✅ Pronto |
+| Conteúdo | ✅ Pronto |
+| Aprovações | ✅ Pronto |
+| Redes Sociais | 🚧 Em desenvolvimento |
+| Analytics | 🚧 Em desenvolvimento |
+
+## 📁 Arquivos Principais
+
+```
+index.php              → Ponto de entrada
+config.php            → CONFIGURAÇÃO (editar!)
+dashboard.html        → Interface visual
+database.sql          → Banco de dados
+models/               → Classes PHP
+services/             → Serviços (IA, etc)
+logs/                 → Registros
+```
+
+## 🔑 Chaves de API necessárias
+
+### OpenAI (Obrigatório)
+1. Vá para: https://platform.openai.com/api-keys
+2. Crie uma chave
+3. Adicione em `config.php`:
+```php
+define('OPENAI_API_KEY', 'sua_chave_aqui');
+```
+
+### Hugging Face (Opcional)
+1. Vá para: https://huggingface.co/settings/tokens
+2. Crie um token
+3. Adicione em `config.php`
+
+## 🚀 Próximos Passos
+
+1. **Teste localmente** (não obrigatório)
+   ```bash
+   php -S localhost:8000
+   ```
+
+2. **Upload para Hostinger** (via FileZilla ou cPanel)
+
+3. **Configure as APIs** (OpenAI, etc)
+
+4. **Crie seu primeiro agente**
+
+5. **Comece a criar conteúdo!**
+
+## 📚 Documentação Completa
+
+- 📖 **[HOSTINGER_SETUP.md](HOSTINGER_SETUP.md)** - Guia passo a passo
+- 📖 **[USAGE_GUIDE.md](USAGE_GUIDE.md)** - Como usar a plataforma
+
+## 💡 O que faz cada arquivo?
+
+| Arquivo | Função |
+|---------|--------|
+| `index.php` | Roteia requisições |
+| `dashboard.html` | Interface do usuário |
+| `config.php` | Configurações do sistema |
+| `models/User.php` | Gerencia usuários |
+| `models/Agent.php` | Gerencia agentes |
+| `models/Task.php` | Gerencia tarefas |
+| `models/Content.php` | Gerencia conteúdo |
+| `services/AIService.php` | Integra OpenAI |
+| `database.sql` | Cria tabelas |
+
+## 🛠️ Tecnologia
 
 - **Backend**: PHP 7.4+
-- **Banco de Dados**: MySQL 5.7+
-- **Frontend**: HTML5, CSS3, JavaScript (Vanilla)
-- **APIs**: OpenAI, Hugging Face, Google Trends
-- **Hospedagem**: Hostinger (ou servidor compartilhado)
+- **Database**: MySQL 5.7+
+- **Frontend**: HTML5, CSS3, JavaScript
+- **APIs**: OpenAI, Hugging Face
+- **Hospedagem**: Hostinger (ou qualquer servidor com PHP)
 
-## 📁 Estrutura do Projeto
+## ⚠️ Requisitos Mínimos
 
+- PHP 7.4 ou superior
+- MySQL 5.7 ou superior
+- 100MB de espaço em disco
+- Suporte a cURL (para APIs)
+
+## 🔐 Segurança
+
+- ✅ Senhas criptografadas com bcrypt
+- ✅ PDO prepared statements
+- ✅ Estrutura de pastas protegida
+- ⚠️ Mude a senha do admin após setup!
+
+## 📞 Problemas Comuns
+
+### Erro de conexão BD
 ```
-ai-agents-autonomos/
-├── config/              # Configurações gerais
-├── public/              # Arquivos públicos (CSS, JS, imagens)
-├── src/
-│   ├── controllers/     # Controladores da aplicação
-│   ├── models/          # Modelos de dados
-│   ├── agents/          # Sistema de agentes
-│   ├── services/        # Serviços (APIs, IA, etc)
-│   └── utils/           # Utilitários
-├── database/            # Scripts SQL
-├── views/               # Templates HTML
-└── index.php            # Ponto de entrada
-```
-
-## 🚀 Instalação & Setup
-
-### Pré-requisitos
-- PHP 7.4+
-- MySQL 5.7+
-- Composer (opcional, para dependências)
-
-### Passo 1: Clonar repositório
-```bash
-git clone https://github.com/ocarinhadati/ai-agents-autonomos.git
-cd ai-agents-autonomos
+Verifique em config.php:
+- DB_USER
+- DB_PASS
+- DB_NAME
 ```
 
-### Passo 2: Configurar banco de dados
-```bash
-mysql -u root -p < database/schema.sql
+### Erro 403/404
+```
+Verifique permissões:
+chmod 755 logs/
+chmod 755 uploads/
 ```
 
-### Passo 3: Configurar credenciais
-Editar `config/config.php` com suas credenciais:
-- Chaves de API (OpenAI, Hugging Face, etc)
-- Credenciais de redes sociais
-- Dados de conexão MySQL
-
-### Passo 4: Acessar
+### API não funciona
 ```
-http://localhost/ai-agents-autonomos
+Certifique-se de:
+- Chave de API está em config.php
+- Chave é válida
+- Tem créditos na conta
 ```
 
-## 📝 Como Usar
+## 📖 Como Usar
 
-1. **Login** - Acesse o dashboard
-2. **Configurar Nichos** - Defina o nicho de mercado
-3. **Autorizar Agentes** - Aprove ações antes da execução
-4. **Monitorar** - Acompanhe análises e publicações
-5. **Ajustar** - Modifique estratégias conforme necessário
+1. **Criar Agente**: Clique em "+ Criar Agente"
+2. **Atribuir Tarefa**: Vá em "Tarefas" e crie uma
+3. **Aprovar Ação**: Em "Aprovações", revise e aprove
+4. **Publicar**: Conteúdo é publicado automaticamente
+5. **Monitorar**: Acompanhe em "Conteúdo"
 
-## 🔑 Variáveis de Ambiente
+## 🎯 Roadmap Futuro
 
-Criar arquivo `.env.local` na raiz:
-```
-DB_HOST=localhost
-DB_USER=root
-DB_PASS=sua_senha
-DB_NAME=ai_agents
-OPENAI_KEY=sua_chave_aqui
-HF_API_KEY=sua_chave_aqui
-```
+- [ ] Publicação automática nas redes
+- [ ] Análise de tendências em tempo real
+- [ ] Dashboard com gráficos
+- [ ] Agendamento de posts
+- [ ] Responder comentários automaticamente
+- [ ] Suporte a mais APIs
 
-## 📚 Documentação
+## 📝 Licença
 
-- [Configuração Avançada](docs/SETUP.md)
-- [API de Agentes](docs/AGENTS_API.md)
-- [Deploy na Hostinger](docs/HOSTINGER_DEPLOY.md)
+Este projeto está disponível para uso pessoal e comercial.
 
-## 👨‍💻 Autor
+## 🙋 Dúvidas?
 
-**ocarinhadati** - Criador e mantenedor
-
-## 📄 Licença
-
-MIT License - Sinta-se livre para usar e modificar
+- Abra uma **Issue** no GitHub
+- Verifique os guias em Markdown
+- Consulte a documentação
 
 ---
 
-**Pronto para começar?** Clone e comece os testes! 🚀
+**Versão**: 1.0.0  
+**Última atualização**: Junho 2026  
+**Autor**: ocarinhadati
+
+**Pronto para revolucionar seu marketing com IA?** 🚀
