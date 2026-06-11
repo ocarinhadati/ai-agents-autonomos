@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚀 Instalador - AI Agents Autônomos</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --success: #10b981;
+            --error: #ef4444;
+            --warning: #f59e0b;
+            --bg: #f9fafb;
+            --text: #1f2937;
+            --border: #e5e7eb;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, var(--primary) 0%, #8b5cf6 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 600px;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, #8b5cf6 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: 0.95rem;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .step {
+            margin-bottom: 30px;
+            display: none;
+        }
+
+        .step.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .step-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: var(--text);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--text);
+            font-size: 0.95rem;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+
+        .help-text {
+            font-size: 0.85rem;
+            color: #6b7280;
+            margin-top: 5px;
+        }
+
+        .progress {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 30px;
+        }
+
+        .progress-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--border);
+            transition: all 0.3s;
+        }
+
+        .progress-dot.active {
+            background: var(--primary);
+            transform: scale(1.2);
+        }
+
+        .progress-dot.completed {
+            background: var(--success);
+        }
+
+        .buttons {
+            display: flex;
+            gap: 12px;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.95rem;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            flex: 1;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(99, 102, 241, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--border);
+            color: var(--text);
+        }
+
+        .btn-secondary:hover {
+            background: #d1d5db;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .alert {
+            padding: 16px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .alert.show {
+            display: block;
+        }
+
+        .alert-success {
+            background: #d1fae5;
+            color: #065f46;
+            border-left: 4px solid var(--success);
+        }
+
+        .alert-error {
+            background: #fee2e2;
+            color: #991b1b;
+            border-left: 4px solid var(--error);
+        }
+
+        .alert-warning {
+            background: #fef3c7;
+            color: #92400e;
+            border-left: 4px solid var(--warning);
+        }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .success-icon {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .info-box {
+            background: #f0f9ff;
+            border-left: 4px solid #0284c7;
+            padding: 16px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+            color: #0c4a6e;
+        }
+
+        .info-box strong {
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .code {
+            background: #1f2937;
+            color: #10b981;
+            padding: 12px;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+            overflow-x: auto;
+            margin: 10px 0;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🤖 AI Agents</h1>
+            <p>Assistente de Instalação</p>
+        </div>
+
+        <div class="content">
+            <!-- PROGRESS -->
+            <div class="progress" id="progress"></div>
+
+            <!-- PASSO 1: BANCO DE DADOS -->
+            <div class="step active" data-step="1">
+                <h2 class="step-title">📊 Configuração do Banco de Dados</h2>
+                
+                <div class="alert alert-info" id="dbInfo">
+                    <strong>ℹ️ Encontre essas informações no cPanel da Hostinger</strong>
+                    <p>Vá em: Banco de Dados MySQL ou Gerenciador MySQL</p>
+                </div>
+
+                <div class="form-group">
+                    <label>Host do Banco de Dados</label>
+                    <input type="text" id="db_host" value="localhost" placeholder="localhost ou seu_host">
+                    <div class="help-text">Geralmente é "localhost" ou "seu_dominio.com"</div>
+                </div>
+
+                <div class="form-group">
+                    <label>Usuário MySQL</label>
+                    <input type="text" id="db_user" placeholder="seu_usuario_mysql">
+                    <div class="help-text">Encontre em cPanel → Banco de Dados MySQL</div>
+                </div>
+
+                <div class="form-group">
+                    <label>Senha MySQL</label>
+                    <input type="password" id="db_pass" placeholder="sua_senha_mysql">
+                    <div class="help-text">Mesma senha que você criou no cPanel</div>
+                </div>
+
+                <div class="form-group">
+                    <label>Nome do Banco de Dados</label>
+                    <input type="text" id="db_name" placeholder="ai_agents">
+                    <div class="help-text">Pode ser criado automaticamente ou use um existente</div>
+                </div>
+            </div>
+
+            <!-- PASSO 2: CHAVES DE API -->
+            <div class="step" data-step="2">
+                <h2 class="step-title">🔑 Chaves de API (Opcional)</h2>
+                
+                <div class="info-box">
+                    <strong>💡 O que fazer?</strong>
+                    Se não tiver chaves ainda, você pode pular este passo e configurar depois.
+                    Sem as chaves, os agentes não funcionarão, mas o sistema estará pronto.
+                </div>
+
+                <div class="form-group">
+                    <label>Chave OpenAI API (Recomendado)</label>
+                    <input type="password" id="openai_key" placeholder="sk-...">
+                    <div class="help-text">
+                        Obtenha em: <a href="https://platform.openai.com/api-keys" target="_blank" style="color: var(--primary);">platform.openai.com</a>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Chave Hugging Face API (Opcional)</label>
+                    <input type="password" id="hf_key" placeholder="hf_...">
+                    <div class="help-text">
+                        Obtenha em: <a href="https://huggingface.co/settings/tokens" target="_blank" style="color: var(--primary);">huggingface.co</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PASSO 3: VERIFICAÇÃO -->
+            <div class="step" data-step="3">
+                <h2 class="step-title">🔍 Verificando Tudo...</h2>
+                
+                <div style="text-align: center;">
+                    <div class="loading" style="margin: 40px auto;"></div>
+                    <p id="verification-text">Testando conexão com banco de dados...</p>
+                </div>
+
+                <div id="verification-result"></div>
+            </div>
+
+            <!-- PASSO 4: SUCESSO -->
+            <div class="step" data-step="4">
+                <div class="success-icon">✅</div>
+                <h2 class="step-title" style="text-align: center;">Instalação Concluída!</h2>
+                
+                <div class="alert alert-success show">
+                    <strong>🎉 Parabéns!</strong><br>
+                    Seu sistema foi instalado com sucesso!
+                </div>
+
+                <div class="info-box">
+                    <strong>Próximos passos:</strong>
+                    <div style="margin-top: 10px;">
+                        1. Faça login com: <code style="background: white; padding: 2px 6px; border-radius: 3px;">admin@test.com</code><br>
+                        2. Altere sua senha<br>
+                        3. Configure as chaves de API se necessário<br>
+                        4. Crie seu primeiro agente!
+                    </div>
+                </div>
+
+                <div class="info-box" style="background: #fef3c7; border-left-color: var(--warning); color: #92400e;">
+                    <strong>⚠️ Importante:</strong>
+                    <div style="margin-top: 10px;">
+                        Após fechar este instalador, acesse:<br>
+                        <strong id="final-url">https://seudominio.com</strong><br><br>
+                        <em>Recomendamos deletar a pasta "instalar" por segurança!</em>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ALERTAS -->
+            <div class="alert alert-error" id="alertError"></div>
+            <div class="alert alert-success" id="alertSuccess"></div>
+
+            <!-- BOTÕES -->
+            <div class="buttons">
+                <button class="btn btn-secondary" id="btnPrev" onclick="previousStep()" style="display:none;">← Anterior</button>
+                <button class="btn btn-primary" id="btnNext" onclick="nextStep()">Próximo →</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentStep = 1;
+        const totalSteps = 4;
+
+        function initProgress() {
+            const progress = document.getElementById('progress');
+            progress.innerHTML = '';
+            for (let i = 1; i <= totalSteps; i++) {
+                const dot = document.createElement('div');
+                dot.className = 'progress-dot' + (i === 1 ? ' active' : '');
+                dot.id = 'dot-' + i;
+                progress.appendChild(dot);
+            }
+        }
+
+        function showStep(step) {
+            // Hide all steps
+            document.querySelectorAll('.step').forEach(el => el.classList.remove('active'));
+            document.getElementById('progress').querySelectorAll('.progress-dot').forEach(el => el.classList.remove('active'));
+
+            // Show current step
+            document.querySelector(`[data-step="${step}"]`).classList.add('active');
+            document.getElementById('dot-' + step).classList.add('active');
+
+            // Update buttons
+            document.getElementById('btnPrev').style.display = step === 1 ? 'none' : 'block';
+            document.getElementById('btnNext').textContent = step === totalSteps ? '🎉 Finalizar' : 'Próximo →';
+
+            // Step-specific actions
+            if (step === 3) {
+                setTimeout(() => verifyInstallation(), 500);
+            }
+
+            currentStep = step;
+        }
+
+        function nextStep() {
+            if (currentStep === 1) {
+                if (!validateStep1()) return;
+            }
+            
+            if (currentStep < totalSteps) {
+                if (currentStep === 3) {
+                    // Step 3 é automático
+                    showStep(4);
+                    markStepCompleted(3);
+                } else {
+                    showStep(currentStep + 1);
+                    markStepCompleted(currentStep);
+                }
+            } else {
+                // Finalizar
+                finishInstallation();
+            }
+        }
+
+        function previousStep() {
+            if (currentStep > 1) {
+                showStep(currentStep - 1);
+            }
+        }
+
+        function validateStep1() {
+            const host = document.getElementById('db_host').value.trim();
+            const user = document.getElementById('db_user').value.trim();
+            const pass = document.getElementById('db_pass').value.trim();
+            const name = document.getElementById('db_name').value.trim();
+
+            if (!host || !user || !name) {
+                showAlert('Por favor, preencha todos os campos obrigatórios!', 'error');
+                return false;
+            }
+
+            return true;
+        }
+
+        function showAlert(message, type) {
+            const alert = document.getElementById('alert' + (type === 'error' ? 'Error' : 'Success'));
+            alert.textContent = message;
+            alert.classList.add('show');
+            setTimeout(() => alert.classList.remove('show'), 5000);
+        }
+
+        function markStepCompleted(step) {
+            document.getElementById('dot-' + step).classList.add('completed');
+        }
+
+        function verifyInstallation() {
+            const data = {
+                db_host: document.getElementById('db_host').value,
+                db_user: document.getElementById('db_user').value,
+                db_pass: document.getElementById('db_pass').value,
+                db_name: document.getElementById('db_name').value,
+                openai_key: document.getElementById('openai_key').value,
+                hf_key: document.getElementById('hf_key').value
+            };
+
+            fetch('install-api.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ action: 'verify', ...data })
+            })
+            .then(res => res.json())
+            .then(result => {
+                const resultDiv = document.getElementById('verification-result');
+                resultDiv.innerHTML = '';
+
+                if (result.success) {
+                    resultDiv.innerHTML = `
+                        <div class="alert alert-success show">
+                            <strong>✅ Tudo OK!</strong><br>
+                            ${result.message}
+                        </div>
+                    `;
+                    document.getElementById('verification-text').textContent = 'Instalação verificada com sucesso!';
+                    document.getElementById('btnNext').disabled = false;
+                } else {
+                    resultDiv.innerHTML = `
+                        <div class="alert alert-error show">
+                            <strong>❌ Erro:</strong><br>
+                            ${result.message}
+                        </div>
+                    `;
+                    document.getElementById('verification-text').textContent = 'Erro na verificação!';
+                    document.getElementById('btnNext').disabled = true;
+                }
+            })
+            .catch(err => {
+                document.getElementById('verification-result').innerHTML = `
+                    <div class="alert alert-error show">
+                        <strong>❌ Erro de conexão:</strong><br>
+                        ${err.message}
+                    </div>
+                `;
+            });
+        }
+
+        function finishInstallation() {
+            document.getElementById('btnNext').disabled = true;
+            document.getElementById('btnNext').innerHTML = '<span class="loading"></span>';
+
+            const data = {
+                db_host: document.getElementById('db_host').value,
+                db_user: document.getElementById('db_user').value,
+                db_pass: document.getElementById('db_pass').value,
+                db_name: document.getElementById('db_name').value,
+                openai_key: document.getElementById('openai_key').value,
+                hf_key: document.getElementById('hf_key').value
+            };
+
+            fetch('install-api.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ action: 'install', ...data })
+            })
+            .then(res => res.json())
+            .then(result => {
+                if (result.success) {
+                    // Atualizar URL final
+                    const protocol = window.location.protocol;
+                    const host = window.location.host;
+                    const path = window.location.pathname.split('/instalar')[0];
+                    document.getElementById('final-url').textContent = protocol + '//' + host + path;
+                    
+                    showStep(4);
+                    markStepCompleted(3);
+                } else {
+                    showAlert('Erro na instalação: ' + result.message, 'error');
+                    document.getElementById('btnNext').disabled = false;
+                    document.getElementById('btnNext').innerHTML = '🎉 Finalizar';
+                }
+            })
+            .catch(err => {
+                showAlert('Erro: ' + err.message, 'error');
+                document.getElementById('btnNext').disabled = false;
+                document.getElementById('btnNext').innerHTML = '🎉 Finalizar';
+            });
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            initProgress();
+            showStep(1);
+        });
+    </script>
+</body>
+</html>
